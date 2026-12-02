@@ -1,0 +1,8 @@
+DO NOT COMMIT/
+client_secret*.json
+token.json
+__pycache__/
+.venv/
+.env
+*.pem
+*.key
