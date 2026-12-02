@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Returning to your Layover-Pi…</title>
+  <link rel="stylesheet" href="style.css">
+  <!--
+    Google can only send a sign-in back to a public https address, so it comes here first and is
+    passed straight on to the Pi. Nothing is stored or sent anywhere else. The one-time code in the
+    address is useless without a secret that only the Pi has.
+  -->
+  <script>location.replace('http://layover.local/oauth/callback' + location.search);</script>
+</head>
+<body>
+<main>
+  <h1>Returning to your Pi…</h1>
+  <p class="lede">If nothing happens, make sure your phone is connected to your Layover-Pi's Wi-Fi, then try signing in again.</p>
+</main>
+</body>
+</html>
