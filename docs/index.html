@@ -17,12 +17,15 @@
     <h1>Your holiday photos, held safe on the road. Backed up when you land.</h1>
     <p class="lede">A Raspberry Pi that copies your camera's SD card while you travel, checks every file, and uploads everything to <b>Google Photos</b> and/or <b>Google Drive</b> by itself once it's back on your home Wi-Fi.</p>
     <div class="actions">
-      <a class="btn primary" href="#demo">▶ PLAY THE TRIP</a>
+      <a class="btn primary" href="#demo">▶ TRY THE DEMO</a>
       <a class="btn" href="https://github.com/fatmosthegreat/Layover-Pi">GET IT ON GITHUB</a>
     </div>
   </section>
 
   <h2 id="demo">See it in action</h2>
+  <ol class="flow" id="d-flow" aria-label="Where you are in the trip">
+    <li>CARD IN</li><li>COPY</li><li>SAFE</li><li>HOME</li><li>UPLOAD</li><li>DONE</li>
+  </ol>
   <div class="board" aria-live="polite">
     <div class="board-head"><span class="board-name">DEPARTURES</span><span id="d-clock" data-flap="22:41"></span></div>
     <div class="row">
@@ -35,11 +38,8 @@
       <div><dt>TO GOOGLE</dt><dd id="d-google"></dd></div>
     </dl>
   </div>
-  <p class="caption" id="d-caption">This is the board you see on your phone, served by the Pi over its own Wi-Fi. Press play to follow one memory card through a trip.</p>
-  <div class="demo-controls">
-    <button class="btn primary" id="d-play">▶ PLAY</button>
-    <button class="btn" id="d-step">NEXT STEP →</button>
-  </div>
+  <p class="caption" id="d-caption"></p>
+  <button class="btn primary wide" id="d-next"></button>
 
   <h2>Why</h2>
   <div class="grid">
