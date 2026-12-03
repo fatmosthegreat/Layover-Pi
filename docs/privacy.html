@@ -9,19 +9,26 @@
 <body>
 <main>
   <h1>Privacy policy</h1>
-  <p class="lede">Last updated 2 December 2026</p>
+  <p class="lede">Last updated 3 December 2026</p>
 
-  <p>Layover-Pi is personal, open-source software that runs on a Raspberry Pi owned by its user. There is no Layover-Pi server or company, and the developer receives none of your data.</p>
+  <p>Layover-Pi is personal, open-source software that runs on a Raspberry Pi owned by its user. Your photos and videos go only from your Pi to your own Google account. The one thing the developer runs is a small sign-in helper, described below.</p>
 
-  <h2>Google data the app uses</h2>
-  <p>Layover-Pi asks for one Google permission: <code>photoslibrary.appendonly</code>. It uses this only to upload photos and videos you chose to back up into your own Google Photos library, and to create albums for them. It cannot see, download, change or delete anything already in your library.</p>
+  <h2>Google permissions the app asks for</h2>
+  <ul>
+    <li><strong>Google Photos, add only</strong> (<code>photoslibrary.appendonly</code>): to upload the photos and videos you chose to back up, and to create an album for each trip. It cannot see, download, change or delete anything already in your library.</li>
+    <li><strong>Google Drive, its own files only</strong> (<code>drive.file</code>): to create a Layover-Pi folder and upload into it. It cannot see or change any other file in your Drive.</li>
+    <li><strong>Your email address</strong> (<code>email</code>): only to show on your Pi which account is signed in.</li>
+  </ul>
 
   <h2>What is stored, and where</h2>
   <ul>
-    <li><strong>Your photos and videos</strong> stay on your own Pi until they are uploaded to your Google Photos.</li>
-    <li><strong>Your Google sign-in token</strong> is stored only on your Pi, in a file only the Pi's user account can read.</li>
-    <li>Nothing is sent to the developer or anyone else. There are no analytics, ads or tracking.</li>
+    <li><strong>Your photos and videos</strong> stay on your own Pi until they are uploaded to your Google account. They never go to the developer.</li>
+    <li><strong>Your Google sign-in</strong> is stored only on your Pi, in a file only the Pi's own user account can read.</li>
+    <li>There are no analytics, ads or tracking.</li>
   </ul>
+
+  <h2>The sign-in helper</h2>
+  <p>Google needs the app's private credentials to finish a sign-in, and those can't be published with open-source code. So when your Pi finishes signing in, and about once an hour while it's uploading, it sends its one-time sign-in code or its renewal token to a small helper the developer runs on Cloudflare. The helper adds the app's credentials, passes the request to Google, and hands Google's answer straight back to your Pi. It doesn't store, log or look at anything, and it never sees your photos. Its code is public in the <a href="https://github.com/fatmosthegreat/Layover-Pi">GitHub repository</a>.</p>
 
   <h2>Sharing</h2>
   <p>Your data is not sold, shared or transferred to anyone. Layover-Pi's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
