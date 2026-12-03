@@ -3,33 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Layover-Pi</title>
-  <meta name="description" content="A Raspberry Pi that holds your holiday photos and backs them up to Google Photos when you get home.">
+  <title>Layover-Pi · your holiday photos, backed up when you land</title>
+  <meta name="description" content="A Raspberry Pi that holds your holiday photos and videos while you travel, then backs them up to Google Photos and Drive once you're home.">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <h1>Layover-Pi</h1>
-  <p class="lede">A Raspberry Pi that holds your holiday photos and videos, then backs them up to your Google Photos once you're home.</p>
+
+  <section class="hero">
+    <div class="title" data-flap="LAYOVER-PI"></div>
+    <h1>Your holiday photos, held safe on the road. Backed up when you land.</h1>
+    <p class="lede">A Raspberry Pi that copies your camera's SD card while you travel, checks every file, and uploads everything to <b>Google Photos</b> and/or <b>Google Drive</b> by itself once it's back on your home Wi-Fi.</p>
+    <div class="actions">
+      <a class="btn primary" href="#demo">▶ PLAY THE TRIP</a>
+      <a class="btn" href="https://github.com/fatmosthegreat/Layover-Pi">GET IT ON GITHUB</a>
+    </div>
+  </section>
+
+  <h2 id="demo">See it in action</h2>
+  <div class="board" aria-live="polite">
+    <div class="board-head"><span class="board-name">DEPARTURES</span><span id="d-clock" data-flap="22:41"></span></div>
+    <div class="row">
+      <div class="top"><span id="d-card"></span><span id="d-status"></span></div>
+      <div class="detail" id="d-detail"></div>
+      <div class="safe" id="d-safe" hidden>✓ SAFE TO REMOVE</div>
+    </div>
+    <dl class="facts">
+      <div><dt>GATE HOME</dt><dd id="d-gate"></dd></div>
+      <div><dt>TO GOOGLE</dt><dd id="d-google"></dd></div>
+    </dl>
+  </div>
+  <p class="caption" id="d-caption">This is the board you see on your phone, served by the Pi over its own Wi-Fi. Press play to follow one memory card through a trip.</p>
+  <div class="demo-controls">
+    <button class="btn primary" id="d-play">▶ PLAY</button>
+    <button class="btn" id="d-step">NEXT STEP →</button>
+  </div>
 
   <h2>Why</h2>
-  <p>Backing up a trip's worth of photos while travelling either uses a lot of mobile data or ties up your devices for hours in the hotel. Layover-Pi holds on to the original files and uploads them by itself once you're home.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">📶</div><h3>No mobile data</h3><p>Hundreds of gigabytes of photos and 4K video never touch your data plan.</p></div>
+    <div class="card"><div class="icon">🛏️</div><h3>No hotel-night uploads</h3><p>Your phone and laptop stay free. The Pi does the waiting for you.</p></div>
+    <div class="card"><div class="icon">✓</div><h3>Originals, checked</h3><p>Every file is re-read and compared byte-for-byte. Nothing on your card is ever changed.</p></div>
+  </div>
 
   <h2>How it works</h2>
-  <ol>
-    <li>Plug your camera's SD card (in a card reader) or a USB thumb drive into the Pi.</li>
-    <li>The Pi copies each photo and video, checks the copy is identical to the original, and keeps it on its own storage. You can watch the progress from your phone by joining the Pi's Wi-Fi hotspot.</li>
-    <li>When the Pi is back on a Wi-Fi network you've saved as home, it uploads everything to your own Google Photos library, one album per trip.</li>
+  <ol class="steps">
+    <li><h3>Plug in</h3><p>Your camera's SD card (in a reader) or a thumb drive, plus a power bank. The Pi starts its own Wi-Fi: no hotel internet needed.</p></li>
+    <li><h3>Watch it board</h3><p>Join the Pi's Wi-Fi on your phone and open <code>layover.local</code>. The card shows <span class="amber">BOARDING</span> with progress, then <span class="green">ON BOARD ✓</span>. It's copied and checked.</p></li>
+    <li><h3>Land home</h3><p>On your home Wi-Fi, the gate opens. Uploads start by themselves, one album or folder per trip.</p></li>
+    <li><h3>Find them in Google</h3><p>Original quality, original dates, in Google Photos, Drive, or both. The card shows <span class="green">DEPARTED</span>.</p></li>
   </ol>
 
-  <h2>Your data</h2>
-  <p>Layover-Pi runs on hardware you own. It can only <em>add</em> photos to your Google Photos library; it cannot read, change or delete anything already there. Read the <a href="privacy.html">privacy policy</a>.</p>
+  <h2>Everything on the board</h2>
+  <div class="grid">
+    <div class="card"><h3>Arrivals gallery</h3><p>Browse your shots by day, swipe through full-screen, and save originals straight to your phone, several at once.</p></div>
+    <div class="card"><h3>Trips</h3><p>Name the trip once ("Japan 2026"); everything goes into a matching album and Drive folder.</p></div>
+    <div class="card"><h3>Photos, Drive or both</h3><p>Choose a default, or tap a card to send just that one somewhere else.</p></div>
+    <div class="card"><h3>Bin, never deleted</h3><p>Drop blurry shots. They're kept on the Pi, just never uploaded. Undo any time.</p></div>
+    <div class="card"><h3>Knows real home</h3><p>Your Wi-Fi's name <i>and</i> its router must match, so a hotel network called "Home" won't start uploads.</p></div>
+    <div class="card"><h3>Survives the road</h3><p>Power bank died mid-copy? Nothing half-copied is kept, and the next copy carries on where it stopped.</p></div>
+  </div>
+
+  <h2>Private by design</h2>
+  <ul>
+    <li><b>Your photos go only from your Pi to your own Google account.</b> No cloud of ours in between.</li>
+    <li><b>Smallest permissions:</b> Google Photos <i>add only</i> (it can't see or delete what's already there) and Drive <i>its own files only</i>.</li>
+    <li><b>The Pi's Wi-Fi password is the lock.</b> The board only answers on the Pi's own Wi-Fi, never the internet.</li>
+    <li>Open source, sandboxed, with automatic security updates. Read the <a href="privacy.html">privacy policy</a>.</li>
+  </ul>
+
+  <h2>Get started</h2>
+  <p>You need a <b>Raspberry Pi 4B</b>, a 32 GB+ microSD card, a <b>5 V / 3 A</b> power bank for the road, a USB card reader, and a Google account. A USB SSD is recommended for storage.</p>
+<pre><code>git clone https://github.com/fatmosthegreat/Layover-Pi.git
+cd Layover-Pi
+sudo sh deploy/install.sh</code></pre>
+  <p>Then join the <code>layover-pi</code> Wi-Fi, open <code>layover.local</code>, sign in with Google and save your home Wi-Fi. The full guide is in the <a href="https://github.com/fatmosthegreat/Layover-Pi#readme">README</a>.</p>
+  <p class="status"><b>Early version.</b> Copying, checking, the board, the gallery and uploads all work. Copying that starts <b>by itself</b> when you plug in a card is coming next; for now it's one command.</p>
 
   <footer>
     Personal open-source project ·
-    <a href="https://github.com/fatmosthegreat/Layover-Pi">Source on GitHub</a> ·
+    <a href="https://github.com/fatmosthegreat/Layover-Pi">GitHub</a> ·
     <a href="privacy.html">Privacy</a>
   </footer>
 </main>
+<script src="demo.js"></script>
 </body>
 </html>
