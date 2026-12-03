@@ -14,6 +14,9 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname !== "/token") return new Response("Layover-Pi sign-in helper\n", { status: 404 });
     if (request.method !== "POST") return new Response("POST only\n", { status: 405 });
+    // A Pi asks about once an hour; this stops one address from using up the free daily allowance for everyone.
+    const { success } = await env.LIMIT.limit({ key: request.headers.get("cf-connecting-ip") || "unknown" });
+    if (!success) return Response.json({ error: "slow_down" }, { status: 429 });
 
     const form = new URLSearchParams(await request.text());
     const body = new URLSearchParams({ client_id: env.CLIENT_ID, client_secret: env.CLIENT_SECRET });
