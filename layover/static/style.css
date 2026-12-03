@@ -133,6 +133,11 @@ button.btn { cursor: pointer; }
 .row[data-id] { cursor: pointer; }
 .row .dest { margin-top: 4px; font-size: 14px; color: var(--muted); }
 
+/* Powering off: covers the page, so nothing else gets tapped. */
+.off { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: var(--bg); text-align: center; }
+.off .title { font-size: min(22px, calc((100vw - 48px) / 15)); white-space: nowrap; margin-bottom: 20px; }
+.off p { font-size: 18px; line-height: 1.5; }
+
 /* One-time setup steps. */
 .steps { margin: 0 0 16px; padding-left: 1.4em; line-height: 1.55; }
 .steps li { margin-bottom: 18px; }
@@ -170,5 +175,6 @@ html.secure [data-secure="no"], html:not(.secure) [data-secure="yes"] { display:
   background: var(--tile); color: var(--text); border: 1px solid var(--rule);
 }
 .btn.primary { flex: 1; background: var(--amber); color: #111; border: 0; }
+.actions .btn.primary { white-space: nowrap; font-size: min(18px, 4.2vw); }
 .btn.square { width: 64px; font-size: 26px; }
 .btn:active { transform: scale(.97); filter: brightness(.9); }

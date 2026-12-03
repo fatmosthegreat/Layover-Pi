@@ -108,6 +108,30 @@ def restart_hotspot():
     run("nmcli", "con", "up", "layover-ap")
 
 
+@app.post("/api/poweroff")
+def power_off(background: BackgroundTasks):
+    """Shut the Pi down cleanly, so it's safe to unplug. Replies first, so the page can say so."""
+    background.add_task(lambda: (time.sleep(2), run("systemctl", "poweroff")))
+    return {"ok": True}
+
+
+class Clock(BaseModel):
+    now: float  # the phone's time, ms since 1970
+
+
+@app.post("/api/clock")
+def set_clock(c: Clock):
+    """The Pi has no clock battery: off the internet it wakes at the time it was last switched off.
+    Take the phone's time instead, but only forwards, and never over a time the internet has set."""
+    phone = int(c.now / 1000)
+    if Path("/run/systemd/timesync/synchronized").exists() or phone - time.time() < 60:
+        return {"set": False}
+    run("timedatectl", "set-ntp", "false")  # the clock can't be set by hand while internet time is on
+    run("timedatectl", "set-time", f"@{phone}")
+    run("timedatectl", "set-ntp", "true")
+    return {"set": True}
+
+
 def status() -> dict:
     with closing(db.connect()) as con:
         db.recover(con)  # cheap: notices a copy that crashed or lost power

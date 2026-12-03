@@ -1,10 +1,17 @@
-// Lets the Layover-Pi web app (user "layover") change Wi-Fi settings: hotspot name/password, home Wi-Fi.
-// Only these NetworkManager actions; nothing else on the system.
+// What the Layover-Pi web app (user "layover") may do beyond its own files:
+//  - change Wi-Fi settings: hotspot name/password, home Wi-Fi
+//  - power the Pi off (the POWER OFF button), even while someone is logged in over SSH
+//  - set the clock from the phone while travelling (the Pi has no clock battery)
+// Nothing else on the system.
 polkit.addRule(function (action, subject) {
   if (subject.user == "layover" && [
         "org.freedesktop.NetworkManager.settings.modify.system",
         "org.freedesktop.NetworkManager.network-control",
         "org.freedesktop.NetworkManager.wifi.scan",
+        "org.freedesktop.login1.power-off",
+        "org.freedesktop.login1.power-off-multiple-sessions",
+        "org.freedesktop.timedate1.set-time",
+        "org.freedesktop.timedate1.set-ntp",
       ].indexOf(action.id) >= 0) {
     return polkit.Result.YES;
   }

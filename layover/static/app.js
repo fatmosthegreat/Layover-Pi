@@ -81,8 +81,26 @@ const escape = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>':
 function connect() {
   const es = new EventSource('/api/events');
   es.onmessage = e => { $('#signal').hidden = true; render(JSON.parse(e.data)); };
-  es.onerror = () => { $('#signal').hidden = false; };
+  es.onerror = () => { $('#signal').hidden = !$('#off').hidden; };  // no "signal lost" once it's powering off
 }
+
+// POWER OFF: two taps, so a stray tap doesn't shut it down. Warns if a card is copying or uploads are running.
+let powerArmed = 0;
+$('#power').onclick = async () => {
+  if (Date.now() - powerArmed > 4000) {
+    powerArmed = Date.now();
+    const copying = board.cards.some(c => c.state === 'checkin' || c.state === 'boarding');
+    const uploading = board.gate?.home && board.gate?.waiting > 0 && board.gate?.rate_mbps > 0;
+    return toast(copying ? 'A card is still copying. Tap ⏻ again to power off anyway.'
+               : uploading ? 'Uploads are running. Tap ⏻ again to power off anyway.'
+               : 'Tap ⏻ again to power off.');
+  }
+  const r = await fetch('/api/poweroff', { method: 'POST' }).catch(() => null);
+  if (!r?.ok) return toast("Couldn't power off. Try again.");
+  $('#toast').hidden = true;
+  $('#off').hidden = false;
+  document.querySelectorAll('#off [data-flap]').forEach(el => flaps(el, el.dataset.flap, +el.dataset.w));
+};
 
 // Views: one page, switched by the URL hash, so moving around is instant.
 // #departures, #arrivals, #settings, and #photo/<id> (the viewer, over Arrivals).
@@ -486,3 +504,4 @@ function tick() {
 document.querySelectorAll('[data-flap]').forEach(el => flaps(el, el.dataset.flap, +el.dataset.w));
 addEventListener('hashchange', show);
 show(); tick(); setInterval(tick, 1000); connect();
+post('/api/clock', { now: Date.now() }).catch(() => {});  // lend the Pi the phone's time (it has no clock battery)

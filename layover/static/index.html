@@ -18,6 +18,13 @@
     <div class="clock" id="clock"></div>
   </header>
   <div id="signal" class="signal" hidden>SIGNAL LOST · RECONNECTING…</div>
+  <div id="off" class="off" hidden>
+    <div class="off-card">
+      <div class="title" data-flap="POWERING OFF" data-w="12"></div>
+      <p>Unplug the Pi when its <b>green light stops blinking</b>, about 10 seconds.</p>
+      <p class="muted">Plug it back in to start it again.</p>
+    </div>
+  </div>
 
   <!-- Departures: the home screen -->
   <main id="departures" class="view">
@@ -141,6 +148,7 @@
 
   <nav class="actions">
     <a href="#arrivals" class="btn primary" data-for="departures">ARRIVALS · PHOTOS</a>
+    <button id="power" class="btn square" data-for="departures" aria-label="Power off">⏻</button>
     <a href="#settings" class="btn square" data-for="departures" aria-label="Settings">⚙</a>
     <a href="#" class="btn primary" data-for="arrivals settings">← DEPARTURES</a>
     <a href="#settings" class="btn primary" data-for="setup">← SETTINGS</a>
