@@ -1,0 +1,12 @@
+#!/bin/sh
+# NetworkManager dispatcher: one radio = one channel, so when wlan0 joins a network
+# the hotspot is moved to that network's channel.
+[ "$1" = wlan0 ] && [ "$2" = up ] || exit 0
+
+ch=$(/usr/sbin/iw dev wlan0 info | awk '/channel/ {print $2}')
+[ -n "$ch" ] || exit 0
+[ "$ch" -gt 14 ] && band=a || band=bg
+[ "$(nmcli -g 802-11-wireless.channel con show layover-ap)" = "$ch" ] && exit 0
+
+nmcli con modify layover-ap 802-11-wireless.band "$band" 802-11-wireless.channel "$ch"
+nmcli con up layover-ap

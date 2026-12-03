@@ -1,0 +1,11 @@
+// Lets the Layover-Pi web app (user "layover") change Wi-Fi settings: hotspot name/password, home Wi-Fi.
+// Only these NetworkManager actions; nothing else on the system.
+polkit.addRule(function (action, subject) {
+  if (subject.user == "layover" && [
+        "org.freedesktop.NetworkManager.settings.modify.system",
+        "org.freedesktop.NetworkManager.network-control",
+        "org.freedesktop.NetworkManager.wifi.scan",
+      ].indexOf(action.id) >= 0) {
+    return polkit.Result.YES;
+  }
+});

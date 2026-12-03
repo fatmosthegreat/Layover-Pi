@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Layover">
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Layover-Pi</title>
+</head>
+<body>
+  <header>
+    <div class="title"><span data-flap="LAYOVER" data-w="7"></span></div>
+    <div class="clock" id="clock"></div>
+  </header>
+  <div id="signal" class="signal" hidden>SIGNAL LOST · RECONNECTING…</div>
+
+  <!-- Departures: the home screen -->
+  <main id="departures" class="view">
+    <h1 class="board-name">DEPARTURES</h1>
+    <div class="cols"><span>CARD</span><span>STATUS</span></div>
+    <ol id="rows" class="rows"></ol>
+    <dl class="facts">
+      <div><dt>GATE HOME</dt><dd id="gate"></dd></div>
+      <div><dt>TO GOOGLE</dt><dd id="to-google"></dd></div>
+      <div><dt>STORAGE</dt><dd id="storage"></dd></div>
+      <div><dt>ON HOTSPOT</dt><dd id="phones"></dd></div>
+    </dl>
+  </main>
+
+  <!-- Arrivals: the gallery (next steps) -->
+  <main id="arrivals" class="view" hidden>
+    <div class="heading">
+      <h1 class="board-name">ARRIVALS</h1>
+      <button id="select" class="chip">SELECT</button>
+    </div>
+    <div id="chips" class="chips"></div>
+    <div id="gallery"></div>
+    <p id="no-photos" class="empty" hidden>No photos yet. They appear here once a card has been copied.</p>
+  </main>
+
+  <!-- Full-screen viewer: #photo/<id> -->
+  <div id="viewer" class="viewer" hidden>
+    <div class="viewer-top">
+      <span id="viewer-count"></span>
+      <button id="viewer-close" class="btn square" aria-label="Close">✕</button>
+    </div>
+    <div id="stage" class="stage"></div>
+    <div id="viewer-action" class="viewer-action"></div>
+  </div>
+
+  <!-- Settings -->
+  <main id="settings" class="view" hidden>
+    <h1 class="board-name">SETTINGS</h1>
+    <form id="hotspot" class="panel">
+      <h2>HOTSPOT</h2>
+      <label>Wi-Fi name
+        <input name="name" required maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <label>Password <small>(8+ characters)</small>
+        <input name="password" required minlength="8" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <button class="btn primary wide">SAVE</button>
+      <p class="note" id="hotspot-note"></p>
+    </form>
+    <form id="uploads" class="panel">
+      <h2>UPLOADS</h2>
+      <label>Current trip <small>(album and folder name)</small>
+        <input name="trip" required maxlength="60" autocomplete="off" spellcheck="false">
+      </label>
+      <div id="trip-chips" class="chips"></div>
+      <div class="label">Send to</div>
+      <div id="dest" class="segmented">
+        <button type="button" data-dest="photos">PHOTOS</button>
+        <button type="button" data-dest="drive">DRIVE</button>
+        <button type="button" data-dest="both">BOTH</button>
+      </div>
+      <p class="note" id="dest-note"></p>
+      <button class="btn primary wide">SAVE TRIP</button>
+    </form>
+
+    <div class="panel">
+      <h2>HOME WI-FI</h2>
+      <p class="note">Uploads only start on a home Wi-Fi: its name <b>and</b> its router must match, so a hotel network with the same name won't start them.</p>
+      <ul id="home-list" class="list"></ul>
+      <button id="add-home" class="btn wide" hidden></button>
+      <p class="note" id="home-note"></p>
+      <form id="new-home">
+        <div class="label">Add a home Wi-Fi the Pi hasn't joined yet</div>
+        <label>Wi-Fi name
+          <input name="ssid" required maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <label>Password <small>(leave empty for an open network)</small>
+          <input name="password" type="password" minlength="8" maxlength="63" autocomplete="off">
+        </label>
+        <button class="btn primary wide">ADD HOME WI-FI</button>
+      </form>
+    </div>
+
+    <div class="panel" id="google">
+      <h2>GOOGLE ACCOUNT</h2>
+      <div data-g="signedout">
+        <p class="note">Sign in so the Pi can upload to your Google Photos and Drive. Do it where the Pi has internet, e.g. at home.</p>
+        <a href="/oauth/start" class="btn primary wide">SIGN IN WITH GOOGLE</a>
+      </div>
+      <div data-g="signedin">
+        <p class="note green">✓ Signed in as <b id="g-email"></b></p>
+        <p class="note amber" id="g-missing"></p>
+        <button id="g-signout" class="btn wide">SIGN OUT</button>
+      </div>
+      <p class="note" id="g-note"></p>
+    </div>
+
+    <div class="panel">
+      <h2>SAVE TO PHOTOS</h2>
+      <p class="note green" data-secure="yes">✓ Ready. Select photos in Arrivals and save them in one go.</p>
+      <p class="note" data-secure="no">A one-time step lets you save many photos and videos straight to Photos.</p>
+      <a href="#setup" class="btn wide" data-secure="no">SET UP (ONE TIME)</a>
+    </div>
+    <p class="empty">Home Wi-Fi, Google sign-in and upload destinations land here next.</p>
+  </main>
+
+  <!-- One-time certificate setup -->
+  <main id="setup" class="view" hidden>
+    <h1 class="board-name">ONE-TIME SETUP</h1>
+    <ol class="steps">
+      <li>
+        <a href="/setup/layover-pi.crt" class="btn primary wide">DOWNLOAD CERTIFICATE</a>
+        <span>Tap <b>Allow</b>, then <b>Close</b>.</span>
+      </li>
+      <li>Open <b>Settings</b> → <b>Profile Downloaded</b> (at the top) → <b>Install</b>. Enter your passcode, then <b>Install</b> again.</li>
+      <li>In <b>Settings</b> → <b>General</b> → <b>About</b> → <b>Certificate Trust Settings</b> (at the very bottom), turn on <b>Layover-Pi</b>.</li>
+      <li><a href="https://layover.local/#arrivals" class="btn primary wide">DONE · OPEN ARRIVALS</a></li>
+    </ol>
+    <p class="note">The certificate only works for this Pi's own page (layover.local). It can't be used for any other website.</p>
+  </main>
+
+  <nav class="actions">
+    <a href="#arrivals" class="btn primary" data-for="departures">ARRIVALS · PHOTOS</a>
+    <a href="#settings" class="btn square" data-for="departures" aria-label="Settings">⚙</a>
+    <a href="#" class="btn primary" data-for="arrivals settings">← DEPARTURES</a>
+    <a href="#settings" class="btn primary" data-for="setup">← SETTINGS</a>
+    <button id="bin-selected" class="btn square picking" aria-label="Move to bin" disabled>🗑</button>
+    <button id="save-selected" class="btn primary picking" disabled>SELECT PHOTOS</button>
+  </nav>
+  <!-- Tap a card on the board: where its photos go -->
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card">
+      <div class="heading"><h2 id="sheet-title"></h2><button id="sheet-close" class="btn square" aria-label="Close">✕</button></div>
+      <div class="label">Send to</div>
+      <div id="sheet-dest" class="segmented">
+        <button type="button" data-dest="photos">PHOTOS</button>
+        <button type="button" data-dest="drive">DRIVE</button>
+        <button type="button" data-dest="both">BOTH</button>
+      </div>
+      <div class="label">Trip</div>
+      <div id="sheet-trips" class="chips wrap"></div>
+      <p class="note">Files already uploaded stay where they are.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden><span></span><button class="btn">UNDO</button></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

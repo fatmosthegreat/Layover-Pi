@@ -1,0 +1,40 @@
+# Uploads to Google Photos / Drive while the Pi is on home Wi-Fi.
+[Unit]
+Description=Layover-Pi uploads
+After=network-online.target
+
+[Service]
+User=layover
+WorkingDirectory=/opt/layover-pi
+Environment=LAYOVER_STATE=/var/lib/layover LAYOVER_MEDIA=/srv/layover PYTHONUNBUFFERED=1
+ExecStart=/opt/layover-pi/.venv/bin/python -m layover.uploader
+Restart=always
+RestartSec=10
+# Uploading shouldn't make the hotspot or the board sluggish.
+Nice=10
+IOSchedulingClass=idle
+
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+UMask=0027
+ReadWritePaths=/var/lib/layover
+ReadOnlyPaths=/srv/layover
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+# Deploy: npx wrangler deploy   (secret, once: npx wrangler secret put CLIENT_SECRET)
+name = "layover-signin"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Public: it appears in every Google sign-in link. The secret is set with `wrangler secret put`, never here.
+CLIENT_ID = "926874209066-svgu1nqo10m04vulp7die3nofnm2abrh.apps.googleusercontent.com"
+
+[observability]
+enabled = false  # no request logs: tokens pass through here

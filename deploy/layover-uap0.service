@@ -1,0 +1,14 @@
+# Creates the virtual hotspot interface (uap0) on the built-in radio before NetworkManager starts.
+[Unit]
+Description=Layover-Pi hotspot interface
+Requires=sys-subsystem-net-devices-wlan0.device
+After=sys-subsystem-net-devices-wlan0.device
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c '/usr/sbin/iw dev uap0 info >/dev/null 2>&1 || /usr/sbin/iw dev wlan0 interface add uap0 type __ap'
+
+[Install]
+WantedBy=multi-user.target
