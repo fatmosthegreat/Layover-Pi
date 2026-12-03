@@ -5,8 +5,8 @@
 #
 # Downloads one pinned release from GitHub, checks its SHA-256 against the value below, and only then
 # runs its deploy/install.sh. Run it again at any time to update. (deploy/release.sh sets these two lines.)
-VERSION="v0.0.0"
-SHA256="0000000000000000000000000000000000000000000000000000000000000000"
+VERSION="v0.1.0"
+SHA256="ddb1f43996ab7e1a85d74dcb7340d38d8d5900070299fba5f44fd5973da80ab8"
 
 # Everything is inside main(), called on the last line: if the download of this script is cut off,
 # nothing runs at all.
