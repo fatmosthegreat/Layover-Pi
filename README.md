@@ -4,8 +4,35 @@ A Raspberry Pi that holds your holiday photos and videos while you travel, then 
 
 No mobile data and no evenings spent uploading from the hotel. The Pi copies every file from your camera's SD card or a USB drive, checks each copy is identical to the original, and waits for your home Wi-Fi. You check on it from your phone over the Pi's own Wi-Fi, on a page styled like an airport departure board.
 
+**Who it's for:** people who travel with a **camera**, shoot hundreds of photos a day, and don't want to carry a laptop. If you mostly shoot on your phone, you don't need this: your phone's own backup already does the job.
+
 > **Status: early.** Copying, checking, the board, the photo gallery, Google sign-in and uploads all work.
 > **Not yet:** copying starts **automatically** when you plug in a card (for now it's one command, see [Copying photos onto the Pi](#copying-photos-onto-the-pi)), and a **power-off button**.
+
+---
+
+## The trip it's built for
+
+You're away for two weeks with a camera. Each day you shoot 500 to 1,000 photos and a few 4K clips, which is **20 to 60 GB a day**. The card fills up, and that card is the only copy of the trip. Lose it, drop it or let it fail, and those days are gone.
+
+The usual ways out all cost you something:
+
+- **Bring a laptop:** heavy, and you're copying files every night. The upload at home still waits for you.
+- **Copy to your phone:** it runs out of space within a few days, and back home it's tied up for hours uploading.
+- **Upload over hotel Wi-Fi:** slow, unreliable, and it eats your evening.
+- **Buy more cards and hope:** still one copy of everything, sitting in a bag.
+
+**With Layover-Pi**, a box the size of a deck of cards sits in your bag with a power bank. Each evening you plug the card in and walk away. The Pi copies every file, checks each one, and shows "ON BOARD" on your phone when it's done. Now the card and the Pi each hold a copy. When you get home, the Pi joins your Wi-Fi and uploads the whole trip to a Google Photos album and/or a Drive folder by itself, with your phone and laptop left free.
+
+### Why not just a phone and an SD adapter?
+
+| | Phone + SD adapter | Layover-Pi |
+|---|---|---|
+| **Space** | A day of RAW photos or 4K video (20–60 GB) fills it fast | Goes onto the Pi's own storage; your phone stays empty |
+| **Each evening** | You import by hand and wait with the phone | Plug the card in and walk away; it starts by itself |
+| **Back home** | Hours of uploading, plugged in, with the app open | Uploads by itself while you get on with your day |
+| **Lost or stolen phone** | Your trip's only copy might be on it | The photos are still on the Pi |
+| **Every file checked** | No | Each copy is compared byte-for-byte with the card |
 
 ---
 

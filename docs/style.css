@@ -79,6 +79,19 @@ ul { padding-left: 1.2rem; } li { margin: .35rem 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; }
 .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 1rem 1.1rem; }
 .card p { color: #cfccc4; font-size: .93rem; margin: 0; }
+.for { margin-top: 1rem; padding: .8rem 1rem; border-left: 3px solid var(--amber); background: var(--panel); border-radius: 0 10px 10px 0; color: #cfccc4; font-size: .95rem; }
+.for b { color: var(--text); }
+.story { color: #cfccc4; }
+.story b { color: var(--text); }
+.story ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.story li { margin-bottom: .5rem; }
+/* Phone vs Layover: one card per point, phone line muted, Layover line green. */
+.vs { display: grid; gap: .6rem; }
+.vs div { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: .9rem 1.1rem; }
+.vs h3 { font-size: .8rem; letter-spacing: .15em; color: var(--amber); text-transform: uppercase; margin-bottom: .4rem; }
+.vs p { margin: 0; font-size: .93rem; }
+.vs .them { color: var(--muted); }
+.vs .us { color: var(--green); margin-top: .25rem; }
 .card .icon { font-size: 1.4rem; margin-bottom: .4rem; }
 .steps { list-style: none; padding: 0; counter-reset: step; }
 .steps li { position: relative; padding: 0 0 1.3rem 3.2rem; margin: 0; }
@@ -88,7 +101,6 @@ ul { padding-left: 1.2rem; } li { margin: .35rem 0; }
   background: var(--tile); color: var(--amber); font-weight: 700;
 }
 .steps p { color: #cfccc4; font-size: .95rem; margin: 0; }
-.status { border-left: 3px solid var(--amber); padding: .2rem 0 .2rem 1rem; color: #cfccc4; font-size: .95rem; }
 
 footer { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: .85rem; color: var(--muted); }
 

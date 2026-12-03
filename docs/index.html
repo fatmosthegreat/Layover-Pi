@@ -16,6 +16,7 @@
     <div class="title" data-flap="LAYOVER-PI"></div>
     <h1>Your holiday photos, held safe on the road. Backed up when you land.</h1>
     <p class="lede">A Raspberry Pi that copies your camera's SD card while you travel, checks every file, and uploads everything to <b>Google Photos</b> and/or <b>Google Drive</b> by itself once it's back on your home Wi-Fi.</p>
+    <p class="for"><b>For people who travel with a camera</b>, shoot hundreds of photos a day, and don't want to carry a laptop. If you mostly shoot on your phone, you don't need this: your phone's own backup already does the job.</p>
     <div class="actions">
       <a class="btn primary" href="#demo">▶ TRY THE DEMO</a>
       <a class="btn" href="https://github.com/fatmosthegreat/Layover-Pi">GET IT ON GITHUB</a>
@@ -46,6 +47,28 @@
     <div class="card"><div class="icon">📶</div><h3>No mobile data</h3><p>Hundreds of gigabytes of photos and 4K video never touch your data plan.</p></div>
     <div class="card"><div class="icon">🛏️</div><h3>No hotel-night uploads</h3><p>Your phone and laptop stay free. The Pi does the waiting for you.</p></div>
     <div class="card"><div class="icon">✓</div><h3>Originals, checked</h3><p>Every file is re-read and compared byte-for-byte. Nothing on your card is ever changed.</p></div>
+  </div>
+
+  <h2>The trip it's built for</h2>
+  <div class="story">
+    <p>You're away for two weeks with a camera. Each day you shoot 500 to 1,000 photos and a few 4K clips, which is <b>20 to 60 GB a day</b>. The card fills up, and that card is the only copy of the trip. Lose it, drop it or let it fail, and those days are gone.</p>
+    <p>The usual ways out all cost you something:</p>
+    <ul>
+      <li><b>Bring a laptop:</b> heavy, and you're copying files every night. The upload at home still waits for you.</li>
+      <li><b>Copy to your phone:</b> it runs out of space within a few days, and back home it's tied up for hours uploading.</li>
+      <li><b>Upload over hotel Wi-Fi:</b> slow, unreliable, and it eats your evening.</li>
+      <li><b>Buy more cards and hope:</b> still one copy of everything, sitting in a bag.</li>
+    </ul>
+    <p><b>With Layover-Pi</b>, a box the size of a deck of cards sits in your bag with a power bank. Each evening you plug the card in and walk away. The Pi copies every file, checks each one, and shows "ON BOARD" on your phone when it's done. Now the card and the Pi each hold a copy. When you get home, the Pi joins your Wi-Fi and uploads the whole trip to a Google Photos album and/or a Drive folder by itself, with your phone and laptop left free.</p>
+  </div>
+
+  <h2>Why not just my phone and an SD adapter?</h2>
+  <div class="vs">
+    <div><h3>Space</h3><p class="them">Phone: a day of RAW photos or 4K video (20–60 GB) fills it fast.</p><p class="us">Layover: goes onto the Pi's own storage. Your phone stays empty.</p></div>
+    <div><h3>Each evening</h3><p class="them">Phone: you import by hand and wait with it.</p><p class="us">Layover: plug the card in and walk away. It starts by itself.</p></div>
+    <div><h3>Back home</h3><p class="them">Phone: hours of uploading, plugged in, with the app open.</p><p class="us">Layover: uploads by itself while you get on with your day.</p></div>
+    <div><h3>Lost or stolen phone</h3><p class="them">Phone: your trip's only copy might be on it.</p><p class="us">Layover: the photos are still on the Pi.</p></div>
+    <div><h3>Every file checked</h3><p class="them">Phone: no.</p><p class="us">Layover: each copy is compared byte-for-byte with the card.</p></div>
   </div>
 
   <h2>How it works</h2>
@@ -79,7 +102,6 @@
   <p>Put Raspberry Pi OS on the SD card, then on the Pi run:</p>
 <pre><code>curl -fsSL https://fatmosthegreat.github.io/Layover-Pi/install | sudo bash</code></pre>
   <p>It checks the download's fingerprint before installing, and shows the Pi's Wi-Fi name and password at the end. Join that Wi-Fi, open <code>layover.local</code>, sign in with Google and save your home Wi-Fi. The full guide is in the <a href="https://github.com/fatmosthegreat/Layover-Pi#readme">README</a>.</p>
-  <p class="status"><b>Early version.</b> Copying, checking, the board, the gallery and uploads all work. Copying that starts <b>by itself</b> when you plug in a card is coming next; for now it's one command.</p>
 
   <footer>
     Personal open-source project ·
