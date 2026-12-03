@@ -8,6 +8,7 @@ MEDIA=${LAYOVER_MEDIA:-/srv/layover}
 SRC=$(cd "$(dirname "$0")/.." && pwd)
 
 echo "• Packages"
+apt-get update -qq
 apt-get install -y -qq python3-venv iw avahi-daemon avahi-utils ffmpeg libimage-exiftool-perl >/dev/null
 
 echo "• User and folders"
@@ -79,5 +80,9 @@ systemctl daemon-reload
 systemctl enable layover-web.service layover-http.service layover-upload.service >/dev/null 2>&1
 systemctl restart layover-web.service layover-http.service layover-upload.service
 
-echo "Done. Join the '$(nmcli -g 802-11-wireless.ssid con show layover-ap)' Wi-Fi and open http://layover.local"
-echo "Hotspot password: sudo cat $PW"
+echo
+echo "Layover-Pi is ready."
+echo "  1. On your phone, join the Wi-Fi:  $(nmcli -g 802-11-wireless.ssid con show layover-ap)"
+echo "     Password:                       $(cat "$PW")"
+echo "  2. Open http://layover.local (or http://10.42.0.1), tap ⚙ and sign in with Google at home."
+echo "Guide: https://github.com/fatmosthegreat/Layover-Pi#readme"

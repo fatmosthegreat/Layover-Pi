@@ -76,10 +76,9 @@
 
   <h2>Get started</h2>
   <p>You need a <b>Raspberry Pi 4B</b>, a 32 GB+ microSD card, a <b>5 V / 3 A</b> power bank for the road, a USB card reader, and a Google account. A USB SSD is recommended for storage.</p>
-<pre><code>git clone https://github.com/fatmosthegreat/Layover-Pi.git
-cd Layover-Pi
-sudo sh deploy/install.sh</code></pre>
-  <p>Then join the <code>layover-pi</code> Wi-Fi, open <code>layover.local</code>, sign in with Google and save your home Wi-Fi. The full guide is in the <a href="https://github.com/fatmosthegreat/Layover-Pi#readme">README</a>.</p>
+  <p>Put Raspberry Pi OS on the SD card, then on the Pi run:</p>
+<pre><code>curl -fsSL https://fatmosthegreat.github.io/Layover-Pi/install | sudo bash</code></pre>
+  <p>It checks the download's fingerprint before installing, and shows the Pi's Wi-Fi name and password at the end. Join that Wi-Fi, open <code>layover.local</code>, sign in with Google and save your home Wi-Fi. The full guide is in the <a href="https://github.com/fatmosthegreat/Layover-Pi#readme">README</a>.</p>
   <p class="status"><b>Early version.</b> Copying, checking, the board, the gallery and uploads all work. Copying that starts <b>by itself</b> when you plug in a card is coming next; for now it's one command.</p>
 
   <footer>

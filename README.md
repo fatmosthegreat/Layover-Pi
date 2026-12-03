@@ -21,19 +21,13 @@ No mobile data and no evenings spent uploading from the hotel. The Pi copies eve
 
 1. **Put Raspberry Pi OS on the SD card** with [Raspberry Pi Imager](https://www.raspberrypi.com/software/): choose **Raspberry Pi OS (64-bit)**. In its settings, set a username and password, **your home Wi-Fi**, and **turn on SSH**.
 2. Start the Pi and connect to it from your computer: `ssh <your-username>@<pi-name>.local`
-3. Install Layover-Pi:
+3. Install Layover-Pi with one line:
    ```sh
-   sudo apt install -y git
-   git clone https://github.com/fatmosthegreat/Layover-Pi.git
-   cd Layover-Pi
-   sudo sh deploy/install.sh
+   curl -fsSL https://fatmosthegreat.github.io/Layover-Pi/install | sudo bash
    ```
-4. Note the Pi's Wi-Fi password, which you'll need on your phone:
-   ```sh
-   sudo cat /var/lib/layover/secrets/hotspot-password
-   ```
+   It downloads a fixed release from GitHub, checks its fingerprint (SHA-256) before running anything, and takes a few minutes. At the end it shows the **Wi-Fi name and password** to use on your phone.
 
-**To update** later: `cd Layover-Pi && git pull && sudo sh deploy/install.sh`
+**To update** later, run the same line again. You can [read the installer](docs/install) before running it.
 
 ## First-time setup (on your phone, at home)
 
@@ -109,9 +103,9 @@ sudo systemctl stop layover-web layover-http layover-upload && sudo nmcli con do
 | Folder | What's in it |
 |---|---|
 | `layover/` | The app: web page and API (`web.py`), catalog (`db.py`), verified copy (`ingest.py`), uploads (`uploader.py`), Google sign-in (`google.py`), and the page itself (`static/`) |
-| `deploy/` | `install.sh`, the systemd services, the hotspot set-up and permissions |
+| `deploy/` | `install.sh`, the systemd services, the hotspot set-up and permissions; `release.sh` publishes a version |
 | `signin-helper/` | The Cloudflare Worker that finishes Google sign-ins |
-| `docs/` | The project website (GitHub Pages): home, privacy policy, sign-in return page |
+| `docs/` | The project website (GitHub Pages): home, privacy policy, sign-in return page, and `install`, the one-line installer |
 | `spikes/` | Early experiments, kept for reference |
 
 Python + FastAPI on the Pi, plain HTML/CSS/JS on the page (no build step), SQLite for the catalog.

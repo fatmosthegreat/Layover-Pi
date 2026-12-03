@@ -1,0 +1,42 @@
+#!/bin/bash
+# Layover-Pi installer. On the Pi:
+#
+#   curl -fsSL https://fatmosthegreat.github.io/Layover-Pi/install | sudo bash
+#
+# Downloads one pinned release from GitHub, checks its SHA-256 against the value below, and only then
+# runs its deploy/install.sh. Run it again at any time to update. (deploy/release.sh sets these two lines.)
+VERSION="v0.0.0"
+SHA256="0000000000000000000000000000000000000000000000000000000000000000"
+
+# Everything is inside main(), called on the last line: if the download of this script is cut off,
+# nothing runs at all.
+main() {
+  set -euo pipefail
+  local url="https://github.com/fatmosthegreat/Layover-Pi/releases/download/$VERSION/layover-pi-$VERSION.tar.gz"
+
+  if [ "$(id -u)" != 0 ]; then
+    echo "Please run it with sudo:  curl -fsSL https://fatmosthegreat.github.io/Layover-Pi/install | sudo bash" >&2
+    exit 1
+  fi
+  if ! command -v nmcli >/dev/null; then
+    echo "Layover-Pi needs Raspberry Pi OS Bookworm or newer (it uses NetworkManager)." >&2
+    exit 1
+  fi
+  grep -qs "Raspberry Pi" /proc/device-tree/model || echo "Note: this doesn't look like a Raspberry Pi. Carrying on anyway." >&2
+
+  tmp=$(mktemp -d)   # not local: the clean-up below runs after main() has returned
+  trap 'rm -rf "$tmp"' EXIT
+
+  echo "• Downloading Layover-Pi $VERSION"
+  curl -fsSL "$url" -o "$tmp/layover.tar.gz"
+  if ! echo "$SHA256  $tmp/layover.tar.gz" | sha256sum -c --status -; then
+    echo "The download doesn't match the expected fingerprint, so nothing was installed." >&2
+    echo "Try again later, or report it: https://github.com/fatmosthegreat/Layover-Pi/issues" >&2
+    exit 1
+  fi
+  echo "• Fingerprint checked"
+  tar -xzf "$tmp/layover.tar.gz" -C "$tmp"
+  sh "$tmp/layover-pi-$VERSION/deploy/install.sh"
+}
+
+main "$@"
