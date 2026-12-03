@@ -55,17 +55,17 @@ ul { padding-left: 1.2rem; } li { margin: .35rem 0; }
 .safe { margin-top: .6rem; padding: .6rem; border-radius: 8px; background: #3ddc8422; color: var(--green); font-weight: 700; text-align: center; font-size: .9rem; }
 .facts { margin: .9rem 0 0; }
 .facts div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; font-size: .9rem; }
-.facts dt { color: var(--muted); letter-spacing: .1em; } .facts dd { margin: 0; font-weight: 700; text-align: right; }
+.facts dt { color: var(--muted); letter-spacing: .1em; white-space: nowrap; } .facts dd { margin: 0; font-weight: 700; text-align: right; }
 .caption { margin: 1rem 0 .2rem; min-height: 3.2em; color: #cfccc4; }
 .caption b { color: var(--amber); }
 .btn.wide { width: 100%; }
 .btn:disabled { opacity: .55; cursor: default; transform: none; }
 
 /* Demo progress: numbered stops joined by a line; done = green tick, current = amber. */
-.flow { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0; margin: 0 0 1rem; counter-reset: f; }
+.flow { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0; margin: 0 0 1rem; }
 .flow li { position: relative; padding-top: 2.1rem; text-align: center; font-size: .62rem; letter-spacing: .06em; color: var(--muted); }
 .flow li::before {
-  counter-increment: f; content: counter(f); position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1;
+  content: attr(data-n); position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1;
   width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%;
   background: var(--tile); border: 1px solid var(--rule); font-size: .8rem; font-weight: 700; color: var(--text);
 }
